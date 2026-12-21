@@ -43,3 +43,19 @@ cd voice-pattern-study-pro
 python -m http.server 7700
 ```
 Open `http://localhost:7700` on the same phone. For PWA install, use HTTPS hosting such as GitHub Pages.
+
+
+## Version 1.3 additions
+- Face landmark overlay and relative eye-aperture, mouth-opening, and head-movement measurements powered by MediaPipe Tasks Vision. The model loads from the internet when camera tracking starts.
+- Consent checkbox before recording; optional microphone audio when the microphone is enabled; video recording is saved as a WebM download when the user taps Save video file.
+- Facial measurement learning guide. Measurements are observational only and do not identify people, infer emotions, diagnose tics, or detect deception.
+- Video is not automatically uploaded or stored in session history. Keep the app open while recording and download the file after stopping.
+
+
+## Voice analysis additions in v1.3
+- Selectable browser speech recognition language (English US/UK, Spanish, French, Mandarin, Portuguese, German).
+- Browser-reported transcript confidence estimate, recognized word count, and estimated words per minute.
+- Live acoustic estimates: pitch variability, spectral centroid/brightness, and low-energy pause events.
+- Recent pitch trend chart and expanded explanations.
+
+These values are approximate and sensitive to microphone, room, language, background noise and speaking style. Speech recognition is browser-provided and may send audio to an online service. It does not identify a speaker or determine truthfulness.
