@@ -1,0 +1,45 @@
+# Voice Pattern Study Pro — Integrated Testing Build 1.1
+
+This is a fresh standalone PWA project. It does not overwrite your previous version.
+
+## All-at-once testing
+1. Start a session.
+2. Tap **Enable microphone** and allow permission.
+3. Tap **Start speech recognition**. Speak clearly; recognized words appear in the transcript and are added to the observation notes.
+4. Tap **Enable camera** and allow permission.
+5. Keep all three running together. The Live system check shows each subsystem's state.
+6. Add questions/observations, mark a baseline, save the session, export notes to CSV, or print/save a report as PDF.
+
+## Included
+- Microphone waveform, relative voice level, signal energy and rough pitch estimate.
+- Speech-to-text transcript using browser SpeechRecognition when available.
+- Camera preview and front/back camera switching.
+- Face-presence detection only if the browser supports `FaceDetector`. Many mainstream browsers do not expose this API; in that case the camera preview still works and the status says unsupported.
+- Manual question log, baseline tags, local history, CSV and printable report.
+- PWA manifest and service worker for basic offline app-shell caching.
+
+## Important browser limitations
+- Use Chrome on Android over HTTPS (GitHub Pages) or localhost. Camera/microphone permissions generally do not work from a plain `file://` page.
+- Web Speech Recognition support varies. On some Chrome/Android configurations it uses an online recognition service and needs internet. If unsupported, use the manual notes.
+- Camera and microphone permissions must be granted by the user. The app does not access them secretly.
+- Browser support for FaceDetector is limited. No facial identity recognition or emotion inference is included.
+- This app measures observable acoustic characteristics and transcribes speech. It cannot determine truthfulness, deception, identity, intent or guilt. A change in pitch/volume/pause can have many explanations.
+- Speech recognition may send audio to a browser/provider service. Do not use sensitive conversations without informed consent.
+
+## Publish on GitHub Pages
+1. Create a new GitHub repository named `voice-pattern-study-pro`.
+2. Extract this ZIP.
+3. Upload the files inside the folder to the repository root (not the containing folder and not the ZIP).
+4. Open **Settings → Pages**.
+5. Under Build and deployment, select **Deploy from a branch**, branch `main`, folder `/ (root)`, then Save.
+6. Open the published HTTPS address in Chrome on your Samsung phone.
+7. Use Chrome menu ⋮ → **Install app** / **Add to Home screen**.
+
+## Test locally with Termux
+```sh
+pkg update
+pkg install python
+cd voice-pattern-study-pro
+python -m http.server 7700
+```
+Open `http://localhost:7700` on the same phone. For PWA install, use HTTPS hosting such as GitHub Pages.

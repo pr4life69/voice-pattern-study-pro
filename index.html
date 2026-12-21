@@ -1,745 +1,84 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Voice Pattern Study</title>
-  <meta name="theme-color" content="#0f172a" />
-  <link rel="manifest" href="manifest.webmanifest" />
-  <style>
-    :root{
-      --bg:#0b1020; --card:#11182d; --muted:#9fb0d1; --text:#eef4ff; --accent:#6ee7ff; --accent2:#7c3aed;
-      --ok:#10b981; --warn:#f59e0b; --bad:#ef4444; --line:#26314f;
-    }
-    *{box-sizing:border-box}
-    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#0a0f1e,#111b33 35%,#0d1326);color:var(--text)}
-    .wrap{max-width:980px;margin:0 auto;padding:16px 14px 84px}
-    .hero{padding:16px 0 8px}
-    h1{font-size:1.8rem;line-height:1.1;margin:0 0 8px}
-    h2{font-size:1.05rem;margin:0 0 10px}
-    p{color:var(--muted);line-height:1.45}
-    .grid{display:grid;gap:12px}
-    .grid.cols-2{grid-template-columns:1fr}
-    @media(min-width:820px){.grid.cols-2{grid-template-columns:1fr 1fr}}
-    .card{background:rgba(17,24,45,.93);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 10px 35px rgba(0,0,0,.18)}
-    label{display:block;font-size:.88rem;color:#dfe8ff;margin:8px 0 6px}
-    input,select,textarea,button{font:inherit}
-    input,select,textarea{width:100%;padding:12px 13px;border-radius:14px;border:1px solid #33405f;background:#0c1428;color:var(--text)}
-    textarea{min-height:90px;resize:vertical}
-    .row{display:flex;gap:10px;flex-wrap:wrap}
-    .row > *{flex:1}
-    button{border:0;border-radius:14px;padding:12px 14px;background:#1a2542;color:var(--text);cursor:pointer}
-    button.primary{background:linear-gradient(135deg,var(--accent2),#2563eb);font-weight:700}
-    button.accent{background:linear-gradient(135deg,#0891b2,#2563eb);font-weight:700}
-    button.good{background:linear-gradient(135deg,#059669,#10b981)}
-    button.warn{background:linear-gradient(135deg,#d97706,#f59e0b);color:#171717}
-    button.danger{background:linear-gradient(135deg,#b91c1c,#ef4444)}
-    button:disabled{opacity:.45;cursor:not-allowed}
-    .pill{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;background:#0f1a32;border:1px solid var(--line);font-size:.84rem;color:#d9e5ff}
-    .meter{height:12px;background:#0b1427;border-radius:999px;overflow:hidden;border:1px solid #33405f}
-    .meter > div{height:100%;width:0;background:linear-gradient(90deg,#22c55e,#eab308,#ef4444);transition:width .12s linear}
-    .small{font-size:.82rem;color:var(--muted)}
-    table{width:100%;border-collapse:collapse;font-size:.9rem}
-    th,td{border-bottom:1px solid var(--line);padding:10px 6px;vertical-align:top;text-align:left}
-    th{color:#cbd7f5;font-weight:700}
-    .tag{display:inline-block;padding:4px 8px;border-radius:999px;font-size:.75rem;border:1px solid var(--line);background:#0d1730;margin-right:5px;margin-top:4px}
-    .score{font-size:1.4rem;font-weight:800}
-    .score.low{color:#93c5fd}.score.medium{color:#fbbf24}.score.high{color:#f87171}
-    .notice{padding:10px 12px;border-radius:14px;background:#0d1730;border:1px solid #314062;color:#d6e5ff}
-    .footerbar{position:fixed;left:0;right:0;bottom:0;padding:10px 14px;background:rgba(10,15,30,.92);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
-    .footerbar .inner{max-width:980px;margin:0 auto;display:flex;gap:10px}
-    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-    audio{width:100%;margin-top:8px}
-    .hidden{display:none !important}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08111f">
+<meta name="description" content="A private voice and expression pattern study workspace.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<title>Voice Pattern Study Pro</title>
 </head>
 <body>
-  <div class="wrap">
-    <div class="hero">
-      <div class="pill">Android-friendly • browser-based • local-only storage</div>
-      <h1>Voice Pattern Study</h1>
-      <p>This classroom tool is for studying <strong>response patterns</strong>, not for declaring whether someone is telling the truth. Students record control and trial responses, compare voice features, capture transcripts, and make their own determination notes.</p>
-    </div>
-
-    <div class="grid cols-2">
-      <section class="card">
-        <h2>1) Session setup</h2>
-        <div class="row">
-          <div>
-            <label>Study name</label>
-            <input id="studyName" placeholder="Example: Why people lie when they don't need to" />
-          </div>
-          <div>
-            <label>Facilitator</label>
-            <input id="facilitator" placeholder="Teacher or student leader" />
-          </div>
-        </div>
-        <div class="row">
-          <div>
-            <label>Prompt / question</label>
-            <textarea id="questionText" placeholder="Example: Have you ever pretended to agree with someone to avoid conflict?"></textarea>
-          </div>
-        </div>
-        <div class="row">
-          <div>
-            <label>Response type</label>
-            <select id="responseType">
-              <option>Yes / No</option>
-              <option>Short answer</option>
-              <option>Long answer</option>
-            </select>
-          </div>
-          <div>
-            <label>Expected condition</label>
-            <select id="conditionType">
-              <option>Control</option>
-              <option>Trial</option>
-              <option>Mixed</option>
-            </select>
-          </div>
-        </div>
-        <button class="primary" id="saveQuestionBtn">Save prompt to session</button>
-        <p class="small">Tip: Create one prompt, ask it to several people, then compare trial responses with your control group.</p>
-      </section>
-
-      <section class="card">
-        <h2>2) Participant</h2>
-        <div class="row">
-          <div>
-            <label>Name or ID</label>
-            <input id="participantName" placeholder="Student A, External Control 1, etc." />
-          </div>
-          <div>
-            <label>Group</label>
-            <select id="participantGroup">
-              <option>Student</option>
-              <option>External control</option>
-              <option>Other</option>
-            </select>
-          </div>
-        </div>
-        <div class="row">
-          <div>
-            <label>Mode</label>
-            <select id="truthMode">
-              <option>Control / baseline</option>
-              <option>Trial / test</option>
-            </select>
-          </div>
-          <div>
-            <label>Prompt used</label>
-            <select id="promptSelect"></select>
-          </div>
-        </div>
-        <div class="row">
-          <div>
-            <label>Observed answer</label>
-            <input id="observedAnswer" placeholder="Yes / No / summary" />
-          </div>
-          <div>
-            <label>Student determination</label>
-            <select id="determination">
-              <option>Undecided</option>
-              <option>Likely truthful</option>
-              <option>Likely deceptive</option>
-              <option>Unclear / mixed</option>
-            </select>
-          </div>
-        </div>
-        <label>Student notes</label>
-        <textarea id="studentNotes" placeholder="What verbal cues or context stood out?"></textarea>
-      </section>
-    </div>
-
-    <section class="card" style="margin-top:12px">
-      <h2>3) Voice capture</h2>
-      <div class="notice">Best on Android Chrome. Recording and live transcription run together. If speech transcription isn't available on this device, type the answer manually instead.</div>
-      <label style="display:flex;align-items:center;gap:8px;margin-top:10px">
-        <input type="checkbox" id="liveTranscriptToggle" checked style="width:auto" />
-        <span class="small" style="margin:0">Capture live transcript while recording</span>
-      </label>
-      <div class="row" style="margin-top:10px">
-        <button class="accent" id="startBtn">Start live test</button>
-        <button class="warn" id="stopBtn" disabled>Stop live test</button>
-        <button class="good" id="saveResponseBtn" disabled>Save response</button>
-      </div>
-      <div style="margin-top:12px">
-        <div class="small">Live intensity</div>
-        <div class="meter"><div id="levelBar"></div></div>
-      </div>
-      <div class="row" style="margin-top:12px">
-        <div class="pill">Duration: <span id="durationOut">0.0s</span></div>
-        <div class="pill">Live volume: <span id="volumeOut">0.000</span></div>
-        <div class="pill">Live silence: <span id="silenceOut">0%</span></div>
-        <div class="pill">Live pitch: <span id="pitchOut">—</span></div>
-      </div>
-      <label style="margin-top:12px">Transcript <span class="small" id="transcriptStatus"></span></label>
-      <textarea id="transcriptBox" placeholder="Speech transcript will appear here live, or type manually."></textarea>
-      <audio id="audioPreview" controls class="hidden"></audio>
-    </section>
-
-    <div class="grid cols-2" style="margin-top:12px">
-      <section class="card">
-        <h2>4) Prompt comparison</h2>
-        <label>Choose prompt for analysis</label>
-        <select id="analysisPromptSelect"></select>
-        <div id="analysisBox" class="notice" style="margin-top:10px">Save responses to see control-vs-trial comparison.</div>
-      </section>
-      <section class="card">
-        <h2>5) Export</h2>
-        <p class="small">Everything is stored on this device. You can export JSON for later analysis or CSV for a spreadsheet.</p>
-        <div class="row">
-          <button id="exportJsonBtn">Export JSON</button>
-          <button id="exportCsvBtn">Export CSV</button>
-          <button class="danger" id="clearBtn">Clear all local data</button>
-        </div>
-      </section>
-    </div>
-
-    <section class="card" style="margin-top:12px">
-      <h2>6) Response log</h2>
-      <div style="overflow:auto">
-        <table>
-          <thead>
-            <tr>
-              <th>Prompt</th>
-              <th>Participant</th>
-              <th>Mode</th>
-              <th>Answer</th>
-              <th>Features</th>
-              <th>Determination</th>
-            </tr>
-          </thead>
-          <tbody id="logBody"></tbody>
-        </table>
-      </div>
-    </section>
+<div class="app-shell">
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">V<span>•</span></div><div><div class="brand-name">VOICE PATTERN <b>STUDY PRO</b></div><div class="brand-sub">RESEARCH & OBSERVATION STUDIO</div></div></div>
+  <div class="top-actions"><span class="privacy"><i></i> LOCAL SESSION</span><button class="icon-btn" id="installBtn" hidden>＋ Install</button></div>
+</header>
+<main>
+<section class="hero">
+ <div><div class="eyebrow">LIVE ANALYSIS WORKSPACE</div><h1>Observe patterns.<br><span>Understand the signals.</span></h1><p>Study voice characteristics and visible expression changes during a structured conversation.</p></div>
+ <div class="hero-orbit"><div class="orbit-ring"></div><div class="orbit-core"><div class="sound-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>VPS</small></div><span class="orbit-dot d1"></span><span class="orbit-dot d2"></span></div>
+</section>
+<div class="notice"><b>Research tool, not a lie detector.</b> Voice pitch, pauses, facial movement and other behavior cannot establish whether a person is telling the truth. Results show observable changes only—not guilt, honesty or deception.</div>
+<section class="control-row">
+ <div class="session-name"><label for="sessionTitle">SESSION NAME</label><input id="sessionTitle" value="New observation session" maxlength="80"></div>
+ <div class="control-buttons"><button class="btn btn-primary" id="startBtn"><span class="rec-dot"></span> Start session</button><button class="btn btn-danger" id="stopBtn" disabled>End session</button></div>
+</section>
+<section class="dashboard">
+ <article class="panel voice-panel">
+  <div class="panel-head"><div><div class="eyebrow">01 / AUDIO INPUT</div><h2>Voice activity</h2></div><span class="status" id="micStatus">STANDBY</span></div>
+  <div class="wave-wrap"><canvas id="waveCanvas" width="900" height="180"></canvas><div class="wave-overlay"><span>LIVE WAVEFORM</span><span id="audioClock">00:00</span></div></div>
+  <div class="metrics">
+   <div class="metric"><span>VOICE LEVEL</span><strong id="levelValue">—</strong><small>relative amplitude</small><div class="meter"><i id="levelBar"></i></div></div>
+   <div class="metric"><span>EST. PITCH</span><strong id="pitchValue">—</strong><small>Hz · voiced segments</small></div>
+   <div class="metric"><span>SPEECH ENERGY</span><strong id="energyValue">—</strong><small>relative signal energy</small></div>
   </div>
-
-  <div class="footerbar">
-    <div class="inner">
-      <button class="primary" id="installBtn" style="display:none">Install on Android</button>
-      <div class="small" style="align-self:center">Use as a classroom research aid. Not for discipline, diagnosis, or claims of lie detection.</div>
-    </div>
-  </div>
-
-<script>
-(() => {
-  const STORAGE_KEY = 'voice-pattern-study-v1';
-  const DB_NAME = 'voice-pattern-study-audio';
-  const DB_STORE = 'clips';
-  let dbPromise = null;
-  function openDb(){
-    if (dbPromise) return dbPromise;
-    dbPromise = new Promise((resolve, reject) => {
-      const req = indexedDB.open(DB_NAME, 1);
-      req.onupgradeneeded = () => req.result.createObjectStore(DB_STORE);
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
-    });
-    return dbPromise;
-  }
-  async function idbPut(id, blob){
-    try{
-      const db = await openDb();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(DB_STORE, 'readwrite');
-        tx.objectStore(DB_STORE).put(blob, id);
-        tx.oncomplete = () => resolve(true);
-        tx.onerror = () => reject(tx.error);
-      });
-    } catch(e){ return false; }
-  }
-  async function idbGet(id){
-    try{
-      const db = await openDb();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(DB_STORE, 'readonly');
-        const req = tx.objectStore(DB_STORE).get(id);
-        req.onsuccess = () => resolve(req.result || null);
-        req.onerror = () => reject(req.error);
-      });
-    } catch(e){ return null; }
-  }
-  async function idbClear(){
-    try{
-      const db = await openDb();
-      return new Promise((resolve) => {
-        const tx = db.transaction(DB_STORE, 'readwrite');
-        tx.objectStore(DB_STORE).clear();
-        tx.oncomplete = () => resolve(true);
-        tx.onerror = () => resolve(false);
-      });
-    } catch(e){ return false; }
-  }
-
-  const state = loadState();
-  const $ = id => document.getElementById(id);
-  const els = {
-    studyName: $('studyName'), facilitator: $('facilitator'), questionText: $('questionText'), responseType: $('responseType'),
-    conditionType: $('conditionType'), saveQuestionBtn: $('saveQuestionBtn'), promptSelect: $('promptSelect'), analysisPromptSelect: $('analysisPromptSelect'),
-    participantName: $('participantName'), participantGroup: $('participantGroup'), truthMode: $('truthMode'), observedAnswer: $('observedAnswer'),
-    determination: $('determination'), studentNotes: $('studentNotes'), startBtn: $('startBtn'), stopBtn: $('stopBtn'),
-    liveTranscriptToggle: $('liveTranscriptToggle'), transcriptStatus: $('transcriptStatus'),
-    transcriptBox: $('transcriptBox'), levelBar: $('levelBar'), durationOut: $('durationOut'), volumeOut: $('volumeOut'),
-    silenceOut: $('silenceOut'), pitchOut: $('pitchOut'), saveResponseBtn: $('saveResponseBtn'), logBody: $('logBody'), analysisBox: $('analysisBox'),
-    exportJsonBtn: $('exportJsonBtn'), exportCsvBtn: $('exportCsvBtn'), clearBtn: $('clearBtn'), audioPreview: $('audioPreview'), installBtn: $('installBtn')
-  };
-
-  let mediaRecorder, audioChunks = [], audioBlob = null, audioUrl = '', stream = null, audioContext = null, sourceNode = null, processor = null;
-  let recordStartedAt = 0, analysisFrames = [], speechRec = null, speechText = '';
-  let deferredPrompt = null;
-  let rollingRms = [], lastPitchCheck = 0, currentResponseId = null;
-
-  init();
-
-  function init(){
-    els.studyName.value = state.studyName || '';
-    els.facilitator.value = state.facilitator || '';
-    renderPrompts();
-    renderLog();
-    analyzeSelectedPrompt();
-    bindEvents();
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      els.installBtn.style.display = 'inline-block';
-    });
-  }
-
-  function bindEvents(){
-    els.saveQuestionBtn.onclick = savePrompt;
-    els.promptSelect.onchange = analyzeSelectedPrompt;
-    els.analysisPromptSelect.onchange = analyzeSelectedPrompt;
-    els.startBtn.onclick = startLiveTest;
-    els.stopBtn.onclick = stopLiveTest;
-    els.saveResponseBtn.onclick = saveResponse;
-    els.exportJsonBtn.onclick = exportJson;
-    els.exportCsvBtn.onclick = exportCsv;
-    els.clearBtn.onclick = clearAll;
-    els.installBtn.onclick = async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt = null;
-      els.installBtn.style.display = 'none';
-    };
-  }
-
-  function loadState(){
-    try{
-      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {studyName:'', facilitator:'', prompts:[], responses:[]};
-    }catch(e){
-      return {studyName:'', facilitator:'', prompts:[], responses:[]};
-    }
-  }
-
-  function persist(){
-    state.studyName = els.studyName.value.trim();
-    state.facilitator = els.facilitator.value.trim();
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  }
-
-  function savePrompt(){
-    const text = els.questionText.value.trim();
-    if (!text) return alert('Enter a prompt or question first.');
-    const item = {
-      id: crypto.randomUUID(),
-      text,
-      responseType: els.responseType.value,
-      conditionType: els.conditionType.value,
-      createdAt: new Date().toISOString()
-    };
-    state.prompts.push(item);
-    persist();
-    renderPrompts(item.id);
-    els.questionText.value='';
-  }
-
-  function renderPrompts(selectedId){
-    const opts = state.prompts.map(p => `<option value="${p.id}">${escapeHtml(trimText(p.text,60))} • ${p.responseType}</option>`).join('');
-    const empty = '<option value="">No prompts saved yet</option>';
-    els.promptSelect.innerHTML = opts || empty;
-    els.analysisPromptSelect.innerHTML = opts || empty;
-    if (selectedId){ els.promptSelect.value = selectedId; els.analysisPromptSelect.value = selectedId; }
-    if (!selectedId && state.prompts[0]){ els.promptSelect.value = state.prompts[0].id; els.analysisPromptSelect.value = state.prompts[0].id; }
-  }
-
-  async function startLiveTest(){
-    try{
-      if (!window.isSecureContext){
-        alert('Microphone access requires a secure connection (https://) or localhost. This page is loaded over an insecure origin (' + location.protocol + '), so Chrome is blocking mic access. Host the file over HTTPS (e.g. Netlify, GitHub Pages, Vercel) and reload.');
-        return;
-      }
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-        alert('This browser does not expose microphone APIs (navigator.mediaDevices.getUserMedia is unavailable). Try the latest Chrome on Android.');
-        return;
-      }
-      resetCaptureView();
-      els.transcriptBox.value = '';
-      stream = await navigator.mediaDevices.getUserMedia({audio:true});
-      audioContext = new (window.AudioContext || window.webkitAudioContext)();
-      sourceNode = audioContext.createMediaStreamSource(stream);
-      processor = audioContext.createScriptProcessor(2048, 1, 1);
-      analysisFrames = [];
-      rollingRms = [];
-      lastPitchCheck = 0;
-      processor.onaudioprocess = e => {
-        const data = e.inputBuffer.getChannelData(0);
-        const copy = new Float32Array(data.length); copy.set(data);
-        analysisFrames.push(copy);
-
-        const rms = Math.sqrt(copy.reduce((s,v)=>s+v*v,0)/copy.length);
-        rollingRms.push(rms);
-        if (rollingRms.length > 120) rollingRms.shift(); // ~last few seconds
-
-        els.levelBar.style.width = Math.min(100, Math.max(2, rms*2600)) + '%';
-        els.durationOut.textContent = (((Date.now()-recordStartedAt)/1000)||0).toFixed(1)+'s';
-        els.volumeOut.textContent = mean(rollingRms).toFixed(3);
-        const silentCount = rollingRms.filter(v => v < 0.02).length;
-        els.silenceOut.textContent = Math.round((silentCount/rollingRms.length)*100)+'%';
-
-        const now = Date.now();
-        if (now - lastPitchCheck > 250){
-          lastPitchCheck = now;
-          const p = autoCorrelate(copy, audioContext.sampleRate);
-          if (p && p > 60 && p < 400) els.pitchOut.textContent = Math.round(p)+' Hz';
-        }
-      };
-      sourceNode.connect(processor);
-      processor.connect(audioContext.destination);
-
-      audioChunks = [];
-      mediaRecorder = new MediaRecorder(stream);
-      mediaRecorder.ondataavailable = e => { if (e.data.size) audioChunks.push(e.data); };
-      mediaRecorder.onstop = handleRecordingStopped;
-      mediaRecorder.start();
-      recordStartedAt = Date.now();
-
-      if (els.liveTranscriptToggle.checked) startSpeechRecognition();
-
-      els.startBtn.disabled = true;
-      els.stopBtn.disabled = false;
-      els.saveResponseBtn.disabled = true;
-    } catch(err){
-      let msg = 'Microphone access failed: ' + (err && err.name ? err.name : 'unknown error') + '.';
-      if (err && err.name === 'NotAllowedError'){
-        msg += ' Permission was denied. On Android, tap the lock/site-info icon in Chrome\'s address bar → Permissions → Microphone → Allow, then reload. If you installed this as an app, check Android Settings → Apps → Chrome (or the installed app) → Permissions → Microphone.';
-      } else if (err && err.name === 'NotFoundError'){
-        msg += ' No microphone was found on this device.';
-      } else if (err && err.name === 'NotReadableError'){
-        msg += ' The microphone is already in use by another app. Close other apps using the mic and try again.';
-      } else if (err && err.name === 'SecurityError'){
-        msg += ' Blocked by browser security policy — this usually means the page is not served over HTTPS.';
-      }
-      alert(msg);
-      console.error('getUserMedia error:', err);
-    }
-  }
-
-  function stopLiveTest(){
-    if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
-    if (speechRec) speechRec.stop();
-    els.stopBtn.disabled = true;
-    els.startBtn.disabled = false;
-  }
-
-  async function handleRecordingStopped(){
-    audioBlob = new Blob(audioChunks, {type:'audio/webm'});
-    if (audioUrl) URL.revokeObjectURL(audioUrl);
-    audioUrl = URL.createObjectURL(audioBlob);
-    els.audioPreview.src = audioUrl;
-    els.audioPreview.classList.remove('hidden');
-
-    const features = extractFeatures(analysisFrames, audioContext ? audioContext.sampleRate : 44100, ((Date.now()-recordStartedAt)/1000));
-    els.durationOut.textContent = features.duration.toFixed(1)+'s';
-    els.volumeOut.textContent = features.avgVolume.toFixed(3);
-    els.silenceOut.textContent = Math.round(features.silenceRatio*100)+'%';
-    els.pitchOut.textContent = features.avgPitch ? Math.round(features.avgPitch)+' Hz' : '—';
-    els.saveResponseBtn.disabled = false;
-    cleanupAudioNodes();
-  }
-
-  function cleanupAudioNodes(){
-    try{processor && processor.disconnect(); sourceNode && sourceNode.disconnect();}catch(e){}
-    if (stream) stream.getTracks().forEach(t=>t.stop());
-    if (audioContext) audioContext.close().catch(()=>{});
-    processor = sourceNode = stream = audioContext = null;
-    els.levelBar.style.width = '0%';
-  }
-
-  function startSpeechRecognition(){
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR){ els.transcriptStatus.textContent = '(voice recognition unsupported here — type manually)'; return; }
-    speechRec = new SR();
-    speechRec.lang = 'en-US';
-    speechRec.interimResults = true;
-    speechRec.continuous = true;
-    speechText = '';
-    els.transcriptStatus.textContent = '(listening…)';
-    speechRec.onresult = (e) => {
-      let interim = '';
-      for (let i = e.resultIndex; i < e.results.length; i++) {
-        const t = e.results[i][0].transcript;
-        if (e.results[i].isFinal) speechText += (speechText ? ' ' : '') + t.trim(); else interim += ' ' + t.trim();
-      }
-      els.transcriptBox.value = (speechText + ' ' + interim).trim();
-    };
-    speechRec.onerror = () => { els.transcriptStatus.textContent = '(voice recognition error — type manually)'; };
-    speechRec.onend = () => { els.transcriptStatus.textContent = ''; speechRec = null; };
-    speechRec.start();
-  }
-
-  async function saveResponse(){
-    const promptId = els.promptSelect.value;
-    if (!promptId) return alert('Please save and select a prompt first.');
-    const prompt = state.prompts.find(p=>p.id===promptId);
-    if (!prompt) return alert('Prompt not found.');
-    const transcript = els.transcriptBox.value.trim();
-    const participant = els.participantName.value.trim();
-    if (!participant) return alert('Enter a participant name or ID.');
-
-    const features = {
-      duration: parseFloat(els.durationOut.textContent) || 0,
-      avgVolume: parseFloat(els.volumeOut.textContent) || 0,
-      silenceRatio: (parseInt(els.silenceOut.textContent) || 0)/100,
-      avgPitch: parseInt(els.pitchOut.textContent) || null,
-      words: transcript ? transcript.split(/\s+/).filter(Boolean).length : 0,
-      wpm: transcript ? Math.round((transcript.split(/\s+/).filter(Boolean).length / Math.max((parseFloat(els.durationOut.textContent)||1)/60, .01))) : null,
-    };
-
-    const responseId = crypto.randomUUID();
-    state.responses.push({
-      id: responseId,
-      studyName: els.studyName.value.trim(),
-      facilitator: els.facilitator.value.trim(),
-      promptId,
-      promptText: prompt.text,
-      responseType: prompt.responseType,
-      participant,
-      participantGroup: els.participantGroup.value,
-      truthMode: els.truthMode.value,
-      observedAnswer: els.observedAnswer.value.trim(),
-      determination: els.determination.value,
-      studentNotes: els.studentNotes.value.trim(),
-      transcript,
-      hasAudio: !!audioBlob,
-      features,
-      createdAt: new Date().toISOString()
-    });
-
-    if (audioBlob) await idbPut(responseId, audioBlob);
-
-    persist();
-    renderLog();
-    analyzeSelectedPrompt();
-    clearResponseFields();
-    alert('Response saved on this device.');
-  }
-
-  async function playSavedAudio(id){
-    const blob = await idbGet(id);
-    if (!blob) return alert('Audio for this response is not available on this device.');
-    const url = URL.createObjectURL(blob);
-    els.audioPreview.src = url;
-    els.audioPreview.classList.remove('hidden');
-    els.audioPreview.play();
-    els.audioPreview.onended = () => URL.revokeObjectURL(url);
-  }
-
-  function renderLog(){
-    if (!state.responses.length){
-      els.logBody.innerHTML = '<tr><td colspan="6" class="small">No responses saved yet.</td></tr>';
-      return;
-    }
-    els.logBody.innerHTML = state.responses.slice().reverse().map(r => `
-      <tr>
-        <td>${escapeHtml(trimText(r.promptText,55))}<div class="small">${new Date(r.createdAt).toLocaleString()}</div></td>
-        <td>${escapeHtml(r.participant)}<div class="small">${escapeHtml(r.participantGroup)}</div></td>
-        <td><span class="tag">${escapeHtml(r.truthMode)}</span></td>
-        <td>${escapeHtml(r.observedAnswer || '—')}<div class="small">${escapeHtml(trimText(r.transcript || 'No transcript',70))}</div>${r.hasAudio ? `<button class="mono" style="padding:5px 9px;margin-top:5px;font-size:.78rem" onclick="window.playSavedAudio('${r.id}')">▶ Play audio</button>` : ''}</td>
-        <td>
-          <div class="small mono">${r.features.duration.toFixed(1)}s • vol ${r.features.avgVolume.toFixed(3)}</div>
-          <div class="small mono">silence ${Math.round(r.features.silenceRatio*100)}% • pitch ${r.features.avgPitch ? r.features.avgPitch+'Hz' : '—'}</div>
-          <div class="small mono">${r.features.words || 0} words • ${r.features.wpm || '—'} wpm</div>
-        </td>
-        <td>${escapeHtml(r.determination)}<div class="small">${escapeHtml(trimText(r.studentNotes || '—',70))}</div></td>
-      </tr>`).join('');
-  }
-
-  function analyzeSelectedPrompt(){
-    const promptId = els.analysisPromptSelect.value || els.promptSelect.value;
-    if (!promptId){ els.analysisBox.textContent = 'Save responses to see control-vs-trial comparison.'; return; }
-    const rows = state.responses.filter(r => r.promptId === promptId);
-    const controls = rows.filter(r => r.truthMode === 'Control / baseline');
-    const trials = rows.filter(r => r.truthMode === 'Trial / test');
-    if (!rows.length){ els.analysisBox.textContent = 'No responses saved for this prompt yet.'; return; }
-    const base = summarizeControls(controls);
-    const trialViews = trials.map(r => renderDeviation(r, base)).join('');
-    const baseHtml = controls.length ? `
-      <div class="small">Control average from <strong>${controls.length}</strong> response(s)</div>
-      <div class="row" style="margin-top:8px">
-        <div class="pill mono">Duration ${base.duration.toFixed(1)}s</div>
-        <div class="pill mono">Volume ${base.avgVolume.toFixed(3)}</div>
-        <div class="pill mono">Silence ${Math.round(base.silenceRatio*100)}%</div>
-        <div class="pill mono">Pitch ${base.avgPitch ? Math.round(base.avgPitch)+'Hz' : '—'}</div>
-        <div class="pill mono">WPM ${base.wpm ? Math.round(base.wpm) : '—'}</div>
-      </div>` : `<div class="small">No control responses yet. Record baseline responses first.</div>`;
-    els.analysisBox.innerHTML = `
-      ${baseHtml}
-      <div style="margin-top:10px">
-        <div class="small">Trial comparisons</div>
-        ${trialViews || '<div class="small">No trial responses yet.</div>'}
-      </div>
-      <div class="small" style="margin-top:10px">Deviation score is a simple classroom comparison metric based on distance from control averages. It is <strong>not</strong> a lie score.</div>
-    `;
-  }
-
-  function summarizeControls(controls){
-    const safeMean = (arr, key) => {
-      const vals = arr.map(x => x.features[key]).filter(v => v !== null && v !== undefined && !Number.isNaN(v));
-      return vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : 0;
-    };
-    return {
-      duration: safeMean(controls,'duration'),
-      avgVolume: safeMean(controls,'avgVolume'),
-      silenceRatio: safeMean(controls,'silenceRatio'),
-      avgPitch: safeMean(controls,'avgPitch'),
-      wpm: safeMean(controls,'wpm')
-    };
-  }
-
-  function renderDeviation(row, base){
-    if (!base || !base.duration) return `<div class="notice" style="margin-top:8px">${escapeHtml(row.participant)} recorded, waiting for control baseline.</div>`;
-    const metrics = ['duration','avgVolume','silenceRatio','avgPitch','wpm'];
-    let sum = 0, n = 0;
-    const lines = [];
-    for (const m of metrics){
-      const val = row.features[m];
-      const b = base[m];
-      if (val == null || !b) continue;
-      const diff = Math.abs((val - b) / b);
-      sum += diff; n++;
-      lines.push(`<span class="tag mono">${m}: ${(diff*100).toFixed(0)}%</span>`);
-    }
-    const score = n ? (sum/n)*100 : 0;
-    const level = score < 20 ? 'low' : score < 45 ? 'medium' : 'high';
-    return `
-      <div class="card" style="padding:10px;margin-top:8px;border-radius:16px">
-        <div class="row">
-          <div>
-            <strong>${escapeHtml(row.participant)}</strong>
-            <div class="small">${escapeHtml(row.observedAnswer || 'No typed answer')} • ${escapeHtml(row.determination)}</div>
-          </div>
-          <div style="text-align:right">
-            <div class="score ${level}">${score.toFixed(0)}%</div>
-            <div class="small">${level} deviation</div>
-          </div>
-        </div>
-        <div>${lines.join('')}</div>
-        <div class="small" style="margin-top:6px">${escapeHtml(trimText(row.studentNotes || 'No student notes.', 150))}</div>
-      </div>`;
-  }
-
-  function extractFeatures(frames, sampleRate, duration){
-    const joined = concatFloat32(frames);
-    if (!joined.length) return {duration: duration || 0, avgVolume: 0, silenceRatio: 1, avgPitch: null};
-    const windowSize = 2048;
-    let rmsVals = [], silent = 0, pitchVals = [];
-    for (let i = 0; i + windowSize < joined.length; i += windowSize) {
-      const frame = joined.subarray(i, i + windowSize);
-      const rms = Math.sqrt(frame.reduce((s,v)=>s+v*v,0)/frame.length);
-      rmsVals.push(rms);
-      if (rms < 0.02) silent++;
-      const p = autoCorrelate(frame, sampleRate);
-      if (p && p > 60 && p < 400) pitchVals.push(p);
-    }
-    return {
-      duration: duration || joined.length / sampleRate,
-      avgVolume: mean(rmsVals),
-      silenceRatio: rmsVals.length ? silent / rmsVals.length : 1,
-      avgPitch: pitchVals.length ? mean(pitchVals) : null
-    };
-  }
-
-  function autoCorrelate(buf, sampleRate) {
-    let SIZE = buf.length;
-    let rms = 0;
-    for (let i = 0; i < SIZE; i++) rms += buf[i] * buf[i];
-    rms = Math.sqrt(rms / SIZE);
-    if (rms < 0.01) return null;
-    let r1 = 0, r2 = SIZE - 1, thres = 0.2;
-    for (let i = 0; i < SIZE / 2; i++) { if (Math.abs(buf[i]) < thres) { r1 = i; break; } }
-    for (let i = 1; i < SIZE / 2; i++) { if (Math.abs(buf[SIZE - i]) < thres) { r2 = SIZE - i; break; } }
-    buf = buf.slice(r1, r2); SIZE = buf.length;
-    const c = new Array(SIZE).fill(0);
-    for (let i = 0; i < SIZE; i++) for (let j = 0; j < SIZE - i; j++) c[i] += buf[j] * buf[j + i];
-    let d = 0; while (c[d] > c[d + 1]) d++;
-    let maxpos = -1, maxval = -1;
-    for (let i = d; i < SIZE; i++) { if (c[i] > maxval) { maxval = c[i]; maxpos = i; } }
-    if (maxpos <= 0) return null;
-    return sampleRate / maxpos;
-  }
-
-  function exportJson(){
-    const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
-    downloadBlob(blob, 'voice-pattern-study.json');
-  }
-
-  function exportCsv(){
-    const header = ['prompt','participant','group','mode','answer','determination','notes','transcript','duration_s','avg_volume','silence_ratio','avg_pitch_hz','words','wpm','created_at'];
-    const rows = state.responses.map(r => [
-      r.promptText, r.participant, r.participantGroup, r.truthMode, r.observedAnswer, r.determination, r.studentNotes, r.transcript,
-      r.features.duration, r.features.avgVolume, r.features.silenceRatio, r.features.avgPitch, r.features.words, r.features.wpm, r.createdAt
-    ]);
-    const csv = [header, ...rows].map(row => row.map(csvEscape).join(',')).join('\n');
-    downloadBlob(new Blob([csv], {type:'text/csv'}), 'voice-pattern-study.csv');
-  }
-
-  window.playSavedAudio = playSavedAudio;
-
-  async function clearAll(){
-    if (!confirm('Clear all saved prompts and responses on this device?')) return;
-    localStorage.removeItem(STORAGE_KEY);
-    await idbClear();
-    location.reload();
-  }
-
-  function clearResponseFields(){
-    els.participantName.value='';
-    els.observedAnswer.value='';
-    els.studentNotes.value='';
-    els.transcriptBox.value='';
-    els.determination.value='Undecided';
-    els.audioPreview.classList.add('hidden');
-    els.audioPreview.removeAttribute('src');
-    audioBlob = null;
-    audioChunks = [];
-    audioUrl = '';
-    resetCaptureView();
-  }
-
-  function resetCaptureView(){
-    els.durationOut.textContent='0.0s';
-    els.volumeOut.textContent='0.000';
-    els.silenceOut.textContent='0%';
-    els.pitchOut.textContent='—';
-    els.levelBar.style.width='0%';
-  }
-
-  function mean(arr){ return arr.length ? arr.reduce((a,b)=>a+b,0)/arr.length : 0; }
-  function concatFloat32(chunks){
-    const total = chunks.reduce((n,a)=>n+a.length,0);
-    const out = new Float32Array(total);
-    let off = 0; for (const a of chunks){ out.set(a, off); off += a.length; }
-    return out;
-  }
-  function trimText(s, n){ return s.length > n ? s.slice(0, n-1) + '…' : s; }
-  function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-  function csvEscape(v){ const s = String(v ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s; }
-  function downloadBlob(blob, name){ const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href=u; a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(u), 1000); }
-})();
-</script>
-</body>
-</html>
+  <div class="panel-actions"><button class="btn btn-outline" id="micBtn">Enable microphone</button><button class="btn btn-outline" id="speechBtn">Start speech notes</button></div>
+  <p class="helper" id="speechStatus">Speech recognition is ready when supported by your browser. Recognition may use an online browser service.</p>
+  <div class="transcript-head"><span>LIVE SPEECH TRANSCRIPT</span><button class="btn btn-ghost" id="clearTranscriptBtn">Clear</button></div>
+  <div class="transcript-box" id="transcriptBox" aria-live="polite"><span class="transcript-placeholder">Recognized words will appear here while speech recognition is active.</span></div>
+ </article>
+ <article class="panel camera-panel">
+  <div class="panel-head"><div><div class="eyebrow">02 / VISUAL OBSERVATION</div><h2>Camera view</h2></div><span class="status" id="cameraStatus">OFF</span></div>
+  <div class="camera-box"><video id="cameraVideo" playsinline muted></video><div class="camera-placeholder" id="cameraPlaceholder"><div class="camera-symbol">◎</div><b>Camera is off</b><span>Enable only with the subject's permission.</span></div><div class="camera-tag" id="cameraTag">NO VIDEO</div></div>
+  <div class="camera-readout"><div><span>FACE TRACKING</span><b id="faceStatus">Not active</b></div><div><span>OBSERVATION</span><b id="faceNote">No visual data</b></div></div>
+  <div class="panel-actions"><button class="btn btn-outline" id="cameraBtn">Enable camera</button><button class="btn btn-outline" id="flipBtn" disabled>Switch camera</button></div>
+  <p class="helper">Camera preview is not recorded. Face presence detection runs only when the browser provides the FaceDetector API. No identity or emotion is inferred.</p>
+ </article>
+</section>
+<section class="dashboard lower">
+ <article class="panel">
+  <div class="panel-head"><div><div class="eyebrow">03 / BASELINE & COMPARISON</div><h2>Question log</h2></div><span class="status">MANUAL NOTES</span></div>
+  <label class="field-label" for="questionInput">QUESTION OR PROMPT</label><textarea id="questionInput" rows="2" placeholder="Enter a neutral question or prompt..."></textarea>
+  <label class="field-label" for="observationInput">OBSERVATION NOTES</label><textarea id="observationInput" rows="2" placeholder="Describe what you observed without judging truthfulness..."></textarea>
+  <div class="question-actions"><button class="btn btn-outline" id="addNoteBtn">＋ Add to session log</button><button class="btn btn-ghost" id="baselineBtn">Mark as baseline</button></div>
+  <div id="logList" class="log-list"><div class="empty-state">Your question and observation notes will appear here.</div></div>
+ </article>
+ <article class="panel summary-panel">
+  <div class="panel-head"><div><div class="eyebrow">04 / SESSION SUMMARY</div><h2>Study indicators</h2></div><span class="status" id="sessionStatus">NOT STARTED</span></div>
+  <div class="summary-graphic"><div class="summary-ring"><div><strong id="observationsCount">0</strong><small>NOTES</small></div></div><div class="summary-copy"><b>Patterns are context-dependent.</b><p>Compare observations with a person's own baseline. A change may have many explanations, including stress, fatigue, environment or speaking style.</p></div></div>
+  <div class="indicator-list"><div><span>Audio samples collected</span><b id="sampleCount">0</b></div><div><span>Average voice level</span><b id="avgLevel">—</b></div><div><span>Pitch range observed</span><b id="pitchRange">—</b></div><div><span>Baseline notes</span><b id="baselineCount">0</b></div></div>
+  <div class="panel-actions stack"><button class="btn btn-primary" id="saveBtn">Save session locally</button><button class="btn btn-outline" id="exportCsvBtn">Export notes as CSV</button><button class="btn btn-outline" id="reportBtn">Print / Save report PDF</button></div>
+ </article>
+</section>
+<section class="panel" style="margin-top:16px">
+ <div class="panel-head"><div><div class="eyebrow">05 / TEST CONTROLS</div><h2>Live system check</h2></div><span class="status" id="systemStatus">READY</span></div>
+ <div class="system-grid">
+  <div><span>MICROPHONE</span><b id="sysMic">Not enabled</b></div>
+  <div><span>SPEECH RECOGNITION</span><b id="sysSpeech">Not started</b></div>
+  <div><span>CAMERA</span><b id="sysCamera">Not enabled</b></div>
+  <div><span>SESSION</span><b id="sysSession">Not started</b></div>
+ </div>
+ <p class="helper">For a full combined test, start a session, enable the microphone, start speech notes, and enable the camera. These controls run independently and can stay active together.</p>
+</section>
+<section class="panel history-panel">
+ <div class="panel-head"><div><div class="eyebrow">05 / PRIVATE HISTORY</div><h2>Saved sessions</h2></div><button class="btn btn-ghost" id="clearHistoryBtn">Clear history</button></div>
+ <div id="historyList" class="history-list"><div class="empty-state">No saved sessions yet. Sessions are stored in this browser on this device.</div></div>
+</section>
+<footer><span>VOICE PATTERN STUDY PRO · VERSION 1.1</span><span>Designed for consent-based research and learning</span></footer>
+</main>
+</div>
+<script src="app.js"></script>
+</body></html>
