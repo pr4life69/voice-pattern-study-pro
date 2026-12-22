@@ -36,14 +36,32 @@
    <div class="metric"><span>SPEECH ENERGY</span><strong id="energyValue">—</strong><small>relative signal energy</small></div>
   </div>
   <div class="panel-actions"><button class="btn btn-outline" id="micBtn">Enable microphone</button><button class="btn btn-outline" id="speechBtn">Start speech notes</button></div>
+  <div class="speech-settings"><label for="speechLanguage">RECOGNITION LANGUAGE</label><select id="speechLanguage"><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option><option value="es-ES">Spanish</option><option value="fr-FR">French</option><option value="zh-CN">Chinese (Mandarin)</option><option value="pt-BR">Portuguese (Brazil)</option><option value="de-DE">German</option></select></div>
   <p class="helper" id="speechStatus">Speech recognition is ready when supported by your browser. Recognition may use an online browser service.</p>
   <div class="transcript-head"><span>LIVE SPEECH TRANSCRIPT</span><button class="btn btn-ghost" id="clearTranscriptBtn">Clear</button></div>
   <div class="transcript-box" id="transcriptBox" aria-live="polite"><span class="transcript-placeholder">Recognized words will appear here while speech recognition is active.</span></div>
+  <div class="voice-analysis-head"><span>VOICE PATTERN ANALYTICS</span><span class="status">LIVE ESTIMATES</span></div>
+  <div class="voice-analytics">
+   <div class="metric"><span>PITCH VARIATION</span><strong id="pitchVarValue">—</strong><small>standard deviation · Hz</small></div>
+   <div class="metric"><span>SPECTRAL BRIGHTNESS</span><strong id="centroidValue">—</strong><small>spectral centroid · Hz</small></div>
+   <div class="metric"><span>PAUSE EVENTS</span><strong id="pauseValue">0</strong><small>silence ≥ 0.6 sec</small></div>
+   <div class="metric"><span>WORDS RECOGNIZED</span><strong id="wordCountValue">0</strong><small>final transcript words</small></div>
+   <div class="metric"><span>SPEAKING RATE</span><strong id="rateValue">—</strong><small>estimated words/min</small></div>
+   <div class="metric"><span>RECOGNITION CONFIDENCE</span><strong id="confidenceValue">—</strong><small>browser estimate</small></div>
+  </div>
+  <div class="trend-wrap voice-trend"><div class="trend-head"><span>VOICE PITCH TREND</span><span>Hz · recent voiced samples</span></div><canvas id="voiceTrendCanvas" width="800" height="110"></canvas></div>
+  <div class="learning-grid voice-learning">
+   <div><b>Pitch variation</b><p>How much estimated pitch moves around its average. Emotion, intonation, age, voice type and speaking style all affect it.</p></div>
+   <div><b>Spectral brightness</b><p>Where much of the sound energy sits across frequencies. Microphone, room acoustics and vowel sounds can change it.</p></div>
+   <div><b>Pause events</b><p>Counts detected low-energy gaps. Breathing, sentence structure, thinking and microphone noise affect the count.</p></div>
+   <div><b>Recognition confidence</b><p>A browser estimate that its transcript matches the audio—not confidence that the speaker is truthful.</p></div>
+  </div>
+  <p class="helper">These are approximate acoustic observations, not clinical voice measurements or deception indicators. Speaking rate is calculated from recognized words while recognition is active. Browser speech recognition may send audio to an online service.</p>
  </article>
  <article class="panel camera-panel">
   <div class="panel-head"><div><div class="eyebrow">02 / VISUAL OBSERVATION</div><h2>Camera view</h2></div><span class="status" id="cameraStatus">OFF</span></div>
   <div class="camera-box"><video id="cameraVideo" playsinline muted></video><canvas id="faceOverlay" class="face-overlay"></canvas><div class="camera-placeholder" id="cameraPlaceholder"><div class="camera-symbol">◎</div><b>Camera is off</b><span>Enable only with the subject's permission.</span></div><div class="camera-tag" id="cameraTag">NO VIDEO</div></div>
-  <div class="camera-readout"><div><span>FACE LANDMARKS</span><b id="faceStatus">Not active</b></div><div><span>LIVE OBSERVATION</span><b id="faceNote">No visual data</b></div></div>
+  <div class="camera-readout"><div><span>FACE LANDMARKS · LIVE</span><b id="faceStatus">Not active</b></div><div><span>LIVE OBSERVATION</span><b id="faceNote">No visual data</b></div></div>
   <div class="metrics face-metrics">
    <div class="metric"><span>EYE APERTURE</span><strong id="eyeValue">—</strong><small>relative ratio</small></div>
    <div class="metric"><span>MOUTH OPENING</span><strong id="mouthValue">—</strong><small>relative ratio</small></div>
@@ -51,7 +69,7 @@
   </div>
   <div class="trend-wrap"><div class="trend-head"><span>FACIAL MOVEMENT TREND</span><span><i class="eye-key"></i> Eye <i class="mouth-key"></i> Mouth</span></div><canvas id="faceTrendCanvas" width="800" height="110"></canvas></div>
   <div class="panel-actions"><button class="btn btn-outline" id="cameraBtn">Enable camera</button><button class="btn btn-outline" id="flipBtn" disabled>Switch camera</button></div>
-  <div class="record-controls"><label class="consent-line"><input type="checkbox" id="recordConsent"> I have permission from everyone being recorded.</label><label class="consent-line"><input type="checkbox" id="recordAudio"> Include microphone audio (enable mic first).</label><div class="panel-actions"><button class="btn btn-danger" id="recordBtn" disabled>● Start video recording</button><button class="btn btn-outline" id="downloadVideoBtn" disabled>Save video file</button></div><div class="record-status" id="recordStatus">Recording is off. Video is saved only when you choose Save video file.</div></div>
+  <div class="record-controls"><label class="consent-line"><input type="checkbox" id="recordConsent"> I have permission from everyone being recorded.</label><label class="consent-line"><input type="checkbox" id="recordAudio"> Include microphone audio (enable mic first).</label><div class="panel-actions"><button class="btn btn-danger" id="recordBtn" disabled>● Start video recording</button><button class="btn btn-outline" id="downloadVideoBtn" disabled>Save video file</button></div><div class="record-status" id="recordStatus">Recording is off. Video is saved only when you choose Save video file. The recording is the camera feed, without the on-screen landmark overlay.</div></div>
   <p class="helper">Facial landmarks estimate visible geometry such as eye and mouth opening. They do not identify a person, read emotions, or reveal deception. Recording is off until you explicitly start it; ask for consent first.</p>
  </article>
 </section>
@@ -77,7 +95,7 @@
   <div class="panel-head"><div><div class="eyebrow">04 / SESSION SUMMARY</div><h2>Study indicators</h2></div><span class="status" id="sessionStatus">NOT STARTED</span></div>
   <div class="summary-graphic"><div class="summary-ring"><div><strong id="observationsCount">0</strong><small>NOTES</small></div></div><div class="summary-copy"><b>Patterns are context-dependent.</b><p>Compare observations with a person's own baseline. A change may have many explanations, including stress, fatigue, environment or speaking style.</p></div></div>
   <div class="indicator-list"><div><span>Audio samples collected</span><b id="sampleCount">0</b></div><div><span>Average voice level</span><b id="avgLevel">—</b></div><div><span>Pitch range observed</span><b id="pitchRange">—</b></div><div><span>Baseline notes</span><b id="baselineCount">0</b></div></div>
-  <div class="panel-actions stack"><button class="btn btn-primary" id="saveBtn">Save session locally</button><button class="btn btn-outline" id="exportCsvBtn">Export notes as CSV</button><button class="btn btn-outline" id="reportBtn">Print / Save report PDF</button></div>
+  <div class="panel-actions stack"><button class="btn btn-primary" id="saveBtn">Save session locally</button><button class="btn btn-outline" id="exportCsvBtn">Export notes as CSV</button><button class="btn btn-outline" id="exportVoiceBtn">Export voice measurements CSV</button><button class="btn btn-outline" id="reportBtn">Print / Save report PDF</button></div>
  </article>
 </section>
 <section class="panel" style="margin-top:16px">
@@ -88,13 +106,13 @@
   <div><span>CAMERA</span><b id="sysCamera">Not enabled</b></div>
   <div><span>SESSION</span><b id="sysSession">Not started</b></div>
  </div>
- <p class="helper">For a full combined test, start a session, enable the microphone, start speech notes, and enable the camera. These controls run independently and can stay active together.</p>
+ <p class="helper">For a full combined test, start a session, enable the microphone, start speech notes, and enable the camera. Face landmarks require an internet connection to load. Check the face status for model errors. These controls run independently and can stay active together.</p>
 </section>
 <section class="panel history-panel">
  <div class="panel-head"><div><div class="eyebrow">07 / PRIVATE HISTORY</div><h2>Saved sessions</h2></div><button class="btn btn-ghost" id="clearHistoryBtn">Clear history</button></div>
  <div id="historyList" class="history-list"><div class="empty-state">No saved sessions yet. Sessions are stored in this browser on this device.</div></div>
 </section>
-<footer><span>VOICE PATTERN STUDY PRO · VERSION 1.2</span><span>Designed for consent-based research and learning</span></footer>
+<footer><span>VOICE PATTERN STUDY PRO · VERSION 1.4</span><span>Designed for consent-based research and learning</span></footer>
 </main>
 </div>
 <script src="app.js"></script>
