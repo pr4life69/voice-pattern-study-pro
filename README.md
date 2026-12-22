@@ -69,3 +69,6 @@ These values are approximate and sensitive to microphone, room, language, backgr
 - Uses network-first app updates and a new service worker cache to reduce stale versions.
 - Face model requires internet; microphone transcription may use a browser service. No identity matching, emotion inference, or lie scoring.
 - Start a new session only after saving any previous notes. Stop recording and save the video before leaving.
+
+## v1.5 measurement gauges
+The live Measurement gauges panel adds 11 scaled bars with expandable explanations: RMS and peak dBFS, pitch, pitch variation, spectral centroid, speaking rate, eye opening, mouth opening, face position change, brow-to-eye distance and eye closure transitions. Scale endpoints are display choices, not normal ranges or diagnostic thresholds. Audio gauges require the microphone; pitch, variation and speaking rate require an active session and the latter requires speech recognition. Face gauges require a detected face and the online model. These gauges are live display only; existing session exports remain unchanged. A dash indicates unavailable data. No identity or deception inference is performed. Stop and save recordings separately; get permission before recording.

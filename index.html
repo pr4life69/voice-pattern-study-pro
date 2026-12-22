@@ -73,6 +73,11 @@
   <p class="helper">Facial landmarks estimate visible geometry such as eye and mouth opening. They do not identify a person, read emotions, or reveal deception. Recording is off until you explicitly start it; ask for consent first.</p>
  </article>
 </section>
+<section class="panel gauge-panel" style="margin-bottom:16px" id="gaugePanel">
+<div class="panel-head"><div><div class="eyebrow">LIVE MEASUREMENT LAB · V1.5</div><h2>Measurement gauges</h2></div><span class="status">11 GAUGES</span></div>
+<p class="helper">Enable the microphone and camera to see live readings. Bars show position on the displayed scale, not a truthfulness score. A dash means no current measurement. Values can exceed the display scale; the bar then stops at its end. Open “How it works” on any gauge for an explanation.</p>
+<div id="gaugeGrid" class="gauge-grid"></div>
+</section>
 <section class="panel learning-panel" style="margin-bottom:16px">
  <div class="panel-head"><div><div class="eyebrow">03 / MEASUREMENT GUIDE</div><h2>Understand the facial measurements</h2></div><span class="status">EDUCATION</span></div>
  <div class="learning-grid">
@@ -112,8 +117,9 @@
  <div class="panel-head"><div><div class="eyebrow">07 / PRIVATE HISTORY</div><h2>Saved sessions</h2></div><button class="btn btn-ghost" id="clearHistoryBtn">Clear history</button></div>
  <div id="historyList" class="history-list"><div class="empty-state">No saved sessions yet. Sessions are stored in this browser on this device.</div></div>
 </section>
-<footer><span>VOICE PATTERN STUDY PRO · VERSION 1.4</span><span>Designed for consent-based research and learning</span></footer>
+<footer><span>VOICE PATTERN STUDY PRO · VERSION 1.5 GAUGES</span><span>Designed for consent-based research and learning</span></footer>
 </main>
 </div>
+<script src="gauges.js"></script>
 <script src="app.js"></script>
 </body></html>
