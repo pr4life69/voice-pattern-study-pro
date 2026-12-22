@@ -60,7 +60,8 @@
  </article>
  <article class="panel camera-panel">
   <div class="panel-head"><div><div class="eyebrow">02 / VISUAL OBSERVATION</div><h2>Camera view</h2></div><span class="status" id="cameraStatus">OFF</span></div>
-  <div class="camera-box"><video id="cameraVideo" playsinline muted></video><canvas id="faceOverlay" class="face-overlay"></canvas><div class="camera-placeholder" id="cameraPlaceholder"><div class="camera-symbol">◎</div><b>Camera is off</b><span>Enable only with the subject's permission.</span></div><div class="camera-tag" id="cameraTag">NO VIDEO</div></div>
+  <div class="camera-box" id="cameraBox"><video id="cameraVideo" playsinline muted></video><canvas id="faceOverlay" class="face-overlay"></canvas><div class="camera-placeholder" id="cameraPlaceholder"><div class="camera-symbol">◎</div><b>Camera is off</b><span>Enable only with the subject's permission.</span></div><div class="camera-tag" id="cameraTag">NO VIDEO</div></div>
+  <div class="camera-zoom"><label for="cameraZoom">CAMERA PREVIEW ZOOM <b id="zoomValue">1.0×</b></label><input id="cameraZoom" type="range" min="1" max="2" step="0.1" value="1"></div>
   <div class="camera-readout"><div><span>FACE LANDMARKS · LIVE</span><b id="faceStatus">Not active</b></div><div><span>LIVE OBSERVATION</span><b id="faceNote">No visual data</b></div></div>
   <div class="metrics face-metrics">
    <div class="metric"><span>EYE APERTURE</span><strong id="eyeValue">—</strong><small>relative ratio</small></div>
@@ -74,8 +75,8 @@
  </article>
 </section>
 <section class="panel gauge-panel" style="margin-bottom:16px" id="gaugePanel">
-<div class="panel-head"><div><div class="eyebrow">LIVE MEASUREMENT LAB · V1.5</div><h2>Measurement gauges</h2></div><span class="status">11 GAUGES</span></div>
-<p class="helper">Enable the microphone and camera to see live readings. Bars show position on the displayed scale, not a truthfulness score. A dash means no current measurement. Values can exceed the display scale; the bar then stops at its end. Open “How it works” on any gauge for an explanation.</p>
+<div class="panel-head"><div><div class="eyebrow">LIVE MEASUREMENT LAB · V1.6</div><h2>Active graphic gauges</h2></div><span class="status">11 LIVE DIALS</span></div>
+<p class="helper">Enable the microphone and camera to see live readings. Animated dial needles and illuminated rings move with incoming measurements. A dash means no current measurement. The scales are visual references—not truthfulness scores. Open “How it works” on any gauge for an explanation.</p>
 <div id="gaugeGrid" class="gauge-grid"></div>
 </section>
 <section class="panel learning-panel" style="margin-bottom:16px">
@@ -117,7 +118,7 @@
  <div class="panel-head"><div><div class="eyebrow">07 / PRIVATE HISTORY</div><h2>Saved sessions</h2></div><button class="btn btn-ghost" id="clearHistoryBtn">Clear history</button></div>
  <div id="historyList" class="history-list"><div class="empty-state">No saved sessions yet. Sessions are stored in this browser on this device.</div></div>
 </section>
-<footer><span>VOICE PATTERN STUDY PRO · VERSION 1.5 GAUGES</span><span>Designed for consent-based research and learning</span></footer>
+<footer><span>VOICE PATTERN STUDY PRO · VERSION 1.6 ACTIVE DIALS</span><span>Designed for consent-based research and learning</span></footer>
 </main>
 </div>
 <script src="gauges.js"></script>

@@ -10,3 +10,35 @@
 .camera-box video{object-fit:contain}.face-overlay{object-fit:contain;transform:scaleX(-1)}
 /* v1.5 measurement lab */
 .gauge-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:15px}.gauge-card{background:#0a1726;border:1px solid #29445c;border-radius:10px;padding:14px;min-width:0}.gauge-name{color:#a9c2d9;font-size:12px;font-weight:700}.gauge-value{color:#e5faff;font-size:24px;font-weight:700;margin:7px 0;font-variant-numeric:tabular-nums}.gauge-track{height:10px;background:#21344a;border-radius:9px;overflow:hidden}.gauge-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3873d3,#43d9e8);border-radius:9px;transition:width .15s}.gauge-scale{display:flex;justify-content:space-between;font-size:10px;color:#91a8c1;margin:4px 0}.gauge-card details{margin-top:8px;font-size:12px;color:#b5cbe0}.gauge-card summary{cursor:pointer;color:#62dce8}.gauge-card details p{line-height:1.5}.gauge-panel .helper{font-size:12px}@media(max-width:800px){.gauge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:400px){.gauge-grid{grid-template-columns:1fr 1fr}.gauge-card{padding:9px}.gauge-value{font-size:18px}}
+
+/* V1.6: larger camera preview and live instrument-style dials */
+.camera-panel{grid-column:1/-1}
+.camera-box{height:auto;aspect-ratio:16/9;min-height:300px;max-height:620px}
+.camera-box video{object-fit:cover;transform:scaleX(-1) scale(var(--camera-zoom,1));transform-origin:center center}
+.face-overlay{object-fit:cover;transform:scaleX(-1) scale(var(--camera-zoom,1));transform-origin:center center}
+.camera-zoom{display:flex;align-items:center;gap:14px;margin:12px 0 4px;padding:10px 12px;background:#0a1726;border:1px solid #20364c;border-radius:8px}
+.camera-zoom label{font-size:9px;letter-spacing:1px;color:#8ea8c2;white-space:nowrap}
+.camera-zoom label b{color:#e5faff;margin-left:6px}
+.camera-zoom input{padding:0;accent-color:#43d9e8;flex:1}
+.gauge-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.gauge-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:15px 12px;min-height:245px;position:relative;overflow:hidden}
+.gauge-name{align-self:stretch;text-align:left;min-height:32px;font-size:11px}
+.gauge-dial{--dial-pct:0%;--dial-color:#43d9e8;width:132px;height:132px;margin:8px auto 6px;border-radius:50%;position:relative;display:grid;place-items:center;background:conic-gradient(from 225deg,var(--dial-color) 0 var(--dial-pct),#263b52 var(--dial-pct) 75%,transparent 75% 100%);filter:drop-shadow(0 0 10px color-mix(in srgb,var(--dial-color) 20%,transparent));transition:filter .2s}
+.gauge-dial:before{content:"";position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#142b43,#081523 72%);border:1px solid #29435d}
+.gauge-dial:after{content:"";position:absolute;inset:1px;border-radius:50%;border:1px solid #29445c;pointer-events:none}
+.gauge-needle{position:absolute;z-index:2;width:3px;height:47px;left:calc(50% - 1.5px);top:18px;background:linear-gradient(to top,#e8faff,var(--dial-color));border-radius:4px;transform-origin:50% 48px;transform:rotate(-135deg);transition:transform .18s ease-out;box-shadow:0 0 8px var(--dial-color)}
+.gauge-hub{position:absolute;z-index:3;width:12px;height:12px;border-radius:50%;background:#e8faff;border:3px solid var(--dial-color);box-shadow:0 0 10px var(--dial-color)}
+.gauge-dial-center{z-index:1;position:relative;margin-top:28px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.gauge-value{font-size:17px;margin:0;color:#f1fbff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gauge-unit{font-size:8px;color:#829bb6;letter-spacing:1px}
+.gauge-state{font-size:8px;letter-spacing:1.4px;color:#708ba7;margin:3px 0 4px}
+.gauge-card.is-live .gauge-state{color:#54e2bd}
+.gauge-card.is-live .gauge-dial{animation:dialGlow 2.2s ease-in-out infinite}
+@keyframes dialGlow{50%{filter:drop-shadow(0 0 16px color-mix(in srgb,var(--dial-color) 35%,transparent))}}
+.gauge-scale{width:100%;margin:0 0 5px}
+.gauge-card details{align-self:stretch;text-align:left;margin-top:auto;font-size:10px}
+.gauge-card details p{font-size:10px}
+@media(max-width:800px){.gauge-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.camera-panel{grid-column:1/-1}.camera-box{min-height:280px}}
+@media(max-width:520px){.gauge-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.gauge-card{min-height:220px;padding:10px 7px}.gauge-dial{width:112px;height:112px}.gauge-needle{height:39px;top:16px;transform-origin:50% 40px}.gauge-value{font-size:15px}.camera-box{aspect-ratio:4/3;min-height:270px;max-height:520px}.camera-zoom{gap:8px;padding:9px}.camera-zoom label{font-size:8px}}
+@media(max-width:360px){.gauge-dial{width:100px;height:100px}.gauge-needle{height:34px;top:14px;transform-origin:50% 35px}.gauge-card{min-height:205px}}
+@media(min-width:801px){.dashboard:not(.lower){grid-template-columns:1fr}}
