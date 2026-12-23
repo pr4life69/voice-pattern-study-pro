@@ -42,3 +42,16 @@
 @media(max-width:520px){.gauge-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.gauge-card{min-height:220px;padding:10px 7px}.gauge-dial{width:112px;height:112px}.gauge-needle{height:39px;top:16px;transform-origin:50% 40px}.gauge-value{font-size:15px}.camera-box{aspect-ratio:4/3;min-height:270px;max-height:520px}.camera-zoom{gap:8px;padding:9px}.camera-zoom label{font-size:8px}}
 @media(max-width:360px){.gauge-dial{width:100px;height:100px}.gauge-needle{height:34px;top:14px;transform-origin:50% 35px}.gauge-card{min-height:205px}}
 @media(min-width:801px){.dashboard:not(.lower){grid-template-columns:1fr}}
+
+/* V1.7: large uncropped camera preview. Overlay and video share the same fit. */
+.dashboard{grid-template-columns:minmax(0,1fr)}
+.camera-panel{grid-column:1/-1;padding:12px}
+.camera-box{width:100%;height:clamp(360px,72vh,760px);min-height:0;max-height:none;aspect-ratio:auto;background:#02070d}
+.camera-box video,.camera-box .face-overlay{object-fit:contain;transform:scaleX(-1) scale(var(--camera-zoom,1));transform-origin:center}
+.camera-expand-controls{display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}
+.camera-expand-controls span{font-size:11px;color:var(--muted)}
+.camera-box.camera-expanded{position:fixed;inset:0;width:100vw;height:100dvh;max-height:none;z-index:1000;border:0;border-radius:0;overflow:hidden;background:#02070d}
+.camera-exit{position:absolute;z-index:1002;top:max(12px,env(safe-area-inset-top));right:12px;background:#16334c;color:white;border:1px solid #69d7e5;border-radius:8px;padding:12px;font-weight:700;cursor:pointer}
+.camera-box.camera-expanded .camera-tag{z-index:1001}
+body.camera-open{overflow:hidden}
+@media(max-width:800px){.app-shell{padding:0 6px}.camera-panel{padding:7px}.camera-box{height:clamp(350px,68vh,680px);min-height:0;max-height:none;aspect-ratio:auto}.camera-box.camera-expanded{height:100dvh}.camera-zoom{flex-wrap:wrap}.camera-zoom input{min-width:100px}}

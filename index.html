@@ -62,6 +62,7 @@
   <div class="panel-head"><div><div class="eyebrow">02 / VISUAL OBSERVATION</div><h2>Camera view</h2></div><span class="status" id="cameraStatus">OFF</span></div>
   <div class="camera-box" id="cameraBox"><video id="cameraVideo" playsinline muted></video><canvas id="faceOverlay" class="face-overlay"></canvas><div class="camera-placeholder" id="cameraPlaceholder"><div class="camera-symbol">◎</div><b>Camera is off</b><span>Enable only with the subject's permission.</span></div><div class="camera-tag" id="cameraTag">NO VIDEO</div></div>
   <div class="camera-zoom"><label for="cameraZoom">CAMERA PREVIEW ZOOM <b id="zoomValue">1.0×</b></label><input id="cameraZoom" type="range" min="1" max="2" step="0.1" value="1"></div>
+  <div class="camera-expand-controls"><button class="btn btn-primary" id="expandCameraBtn" type="button">⛶ Enlarge camera view</button><span>Use full screen to see the entire camera frame.</span></div>
   <div class="camera-readout"><div><span>FACE LANDMARKS · LIVE</span><b id="faceStatus">Not active</b></div><div><span>LIVE OBSERVATION</span><b id="faceNote">No visual data</b></div></div>
   <div class="metrics face-metrics">
    <div class="metric"><span>EYE APERTURE</span><strong id="eyeValue">—</strong><small>relative ratio</small></div>
@@ -118,7 +119,7 @@
  <div class="panel-head"><div><div class="eyebrow">07 / PRIVATE HISTORY</div><h2>Saved sessions</h2></div><button class="btn btn-ghost" id="clearHistoryBtn">Clear history</button></div>
  <div id="historyList" class="history-list"><div class="empty-state">No saved sessions yet. Sessions are stored in this browser on this device.</div></div>
 </section>
-<footer><span>VOICE PATTERN STUDY PRO · VERSION 1.6 ACTIVE DIALS</span><span>Designed for consent-based research and learning</span></footer>
+<footer><span>VOICE PATTERN STUDY PRO · VERSION 1.7 LARGE CAMERA</span><span>Designed for consent-based research and learning</span></footer>
 </main>
 </div>
 <script src="gauges.js"></script>

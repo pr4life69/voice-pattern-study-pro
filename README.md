@@ -75,3 +75,6 @@ The live Measurement gauges panel adds 11 scaled bars with expandable explanatio
 
 
 Version 1.6 updates: larger widescreen camera preview, adjustable preview zoom, and 11 active instrument-style dial gauges with moving needles and live status. Camera zoom changes the preview only; it does not change the recorded camera file or optical sensor zoom.
+
+## Version 1.7 — Large camera view
+The camera panel now spans the page, with a taller preview and an Enlarge camera view button. Close the large view using the on-screen button or Escape. The preview and landmark overlay use the same contain fit, so the full camera frame is visible at 1.0x. The preview zoom crops the edges and does not change recording or detection input. For a face that is cut off in the camera's actual frame, move the camera back or use a wider camera lens if available. Screen enlargement alone does not increase sensor field of view or measurement accuracy.

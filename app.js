@@ -85,3 +85,9 @@ $("cameraZoom").oninput=e=>{const z=Number(e.target.value);$("cameraBox").style.
 renderHistory();updateSystem();if("serviceWorker"in navigator&&location.protocol!=="file:")window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 let deferredPrompt;$("installBtn").hidden=true;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;$("installBtn").hidden=false});$("installBtn").onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$("installBtn").hidden=true};
 })();
+// Full-screen preview uses the same video and overlay, not a second camera stream.
+(()=>{const box=$("cameraBox"),btn=$("expandCameraBtn");
+const close=document.createElement("button");close.type="button";close.className="camera-exit";close.textContent="✕ Close large view";close.hidden=true;close.style.display="none";box.appendChild(close);
+function setExpanded(on){box.classList.toggle("camera-expanded",on);document.body.classList.toggle("camera-open",on);close.hidden=!on;close.style.display=on?"block":"none";btn.setAttribute("aria-expanded",String(on));if(on)close.focus();else btn.focus();}
+btn.setAttribute("aria-expanded","false");btn.onclick=()=>setExpanded(true);close.onclick=()=>setExpanded(false);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&box.classList.contains("camera-expanded"))setExpanded(false)});
+})();
